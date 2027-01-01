@@ -34,7 +34,7 @@ h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
 p{max-width:34em;text-wrap:pretty}img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
-.band{position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,7vw,104px) max(5vw,20px)}
+.band{position:relative;isolation:isolate;overflow:hidden;overflow:clip;padding:clamp(56px,7vw,104px) max(5vw,20px)}
 .in{max-width:1180px;margin:0 auto}
 .lit::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/light.webp) 0 0/cover no-repeat;opacity:var(--sun)}
 .tealb,.coralb,.night{color:#FFFBF0;--focus:#FFFBF0}
@@ -57,8 +57,6 @@ header a:hover{text-decoration:underline}
 .c{appearance:none;border:0;padding:0;aspect-ratio:1;border-radius:16%;position:relative;cursor:pointer;background:var(--well);box-shadow:inset 2px 2px 0 var(--wl),inset -2px -2px 0 var(--wh)}
 .c0,.c1{background:linear-gradient(135deg,transparent 25%,rgba(255,255,255,.24)),var(--t);box-shadow:3px 5px 8px rgba(5,25,20,.3),inset 2px 2px 0 rgba(255,255,255,.5),inset -3px -3px 0 rgba(0,0,0,.24)}
 .c0{--t:var(--coral)}.c1{--t:var(--teal)}
-button.c0,button.c1{animation:set .16s ease-out}
-@keyframes set{from{transform:scale(.86)}}
 .fix{cursor:default}
 .fix::after,.hnt::after{content:"";position:absolute;inset:39%;border-radius:50%;background:#fff}
 .hnt::after{inset:35%;background:none;border:3px solid #fff}
@@ -105,13 +103,47 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer a{
 .half,.cost{grid-template-columns:minmax(0,1fr)}.half .txt{min-height:0}.rules{grid-template-columns:minmax(0,1fr)}
 .shots{grid-template-columns:minmax(0,1fr)}.shots .phone+.phone{margin-top:12px}.shots .phone:first-child{border-radius:24px;height:470px}
 .play{padding:12px}.grid{--g:6px}.b{padding:0 15px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button.c0,button.c1{animation:none}}
+
+/* motion: everything here is off when html has the class calm */
+.lit::before{inset:-14%;animation:sway 11s ease-in-out infinite alternate paused}
+.lit.on::before{animation-play-state:running}
+@keyframes sway{from{transform:translate3d(-3%,-2%,0) rotate(-1.2deg)}to{transform:translate3d(5%,4%,0) rotate(1.2deg)}}
+.pre{transform:translateY(130px) rotate(4deg)}.wid .pre{transform:scale(.6) rotate(-9deg)}
+.rise{transition:transform .9s cubic-bezier(.2,1.5,.4,1)}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.play{position:relative}
+.glint{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,0) var(--my,0),rgba(255,246,220,.42),transparent)}
+.play:hover .glint{opacity:1}
+.b{transition:transform .15s,filter .15s}
+@media(hover:hover){.b:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.05)}.c:not(.c0,.c1):hover{background:color-mix(in srgb,var(--coral) 30%,var(--well))}}
+main{overflow-x:clip}
+.join{position:relative;z-index:3;height:0}
+.loose,.bit,.pt,.pt i{position:absolute;border-radius:16%}
+.loose{width:clamp(50px,6vw,84px);aspect-ratio:1;translate:-50% -50%;cursor:pointer;will-change:transform}
+.loose i,.pt i{display:block;position:absolute;inset:0;border-radius:16%}
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.week{display:flex;align-items:center;gap:6px;margin-top:26px!important;cursor:pointer;width:max-content;max-width:100%}
+.week i{width:clamp(30px,2.6vw,36px);aspect-ratio:1;border-radius:16%;display:grid;place-items:center;font:600 15px/1 Familjen,sans-serif;background:rgba(0,0,0,.2);box-shadow:inset 2px 2px 0 rgba(0,0,0,.25),inset -1px -1px 0 rgba(255,255,255,.35)}
+.week i.y{background:linear-gradient(135deg,transparent 25%,rgba(255,255,255,.24)),#C2472A;box-shadow:2px 4px 7px rgba(0,0,0,.3),inset 2px 2px 0 rgba(255,255,255,.5),inset -2px -2px 0 rgba(0,0,0,.24)}
+.week b{font-size:38px;line-height:1;margin-left:8px;min-width:.7em;font-variant-numeric:tabular-nums}.week span{white-space:nowrap;font-weight:600;line-height:1.1}
+.night,.night::before{transition:background-color .6s,color .6s,opacity .6s}
+.night.day{background:#B9C8C0;color:#15211D;--sun:.9;--focus:#15211D}
+.night .phone{position:relative}.night .phone img+img{position:absolute;inset:0 0 auto;transition:opacity .6s}.night.day .phone img+img{opacity:0}
+.night .b{background:#FFF6DC;color:#15211D;--wh:#fff}
+.pit{position:relative;height:clamp(500px,58vw,640px);padding-bottom:0}
+.pit .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;position:relative}.pit p{margin-top:12px}
+.pt{left:0;top:0;cursor:grab;touch-action:none;will-change:transform;user-select:none;-webkit-user-select:none}.pt:active{cursor:grabbing}
+#mo{appearance:none;border:0;background:none;color:inherit;width:44px;height:44px;margin:0 -10px;padding:10px;cursor:pointer}#mo svg{display:block;width:24px;fill:currentColor}
+#mo[aria-pressed=true] .pa,#mo[aria-pressed=false] .pl{display:none}
+.calm{scroll-behavior:auto}.calm *,.calm *::before{animation:none!important;transition:none!important}
+@media(max-width:640px){.pit{height:620px}.week{gap:5px}header .in{gap:14px}}
 </style>
 </head>
 <body>
 <header><div class="in">
 <a class="brand" href="#top"><img src="img/icon-64.png" width="36" height="36" alt="">Tintgrid</a>
 <a href="#rules">Rules</a><a href="#help">Help</a>
+<button id="mo" aria-pressed="false" aria-label="Turn off animations" title="Turn animations on or off"><svg class="pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
 </div></header>
 
 <main id="top">
@@ -123,25 +155,29 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer a{
      https://play.google.com/store/apps/details?id=com.charanjeevsingh.logicpuzzle -->
 <p class="soon">Coming soon to Google Play for Android.</p>
 </div>
-<div class="play">
+<div class="play tilt">
 <div class="grid" id="grid" role="group" aria-label="Clue puzzle, 6 by 6"></div>
 <p class="say" id="say" role="status">Tap a square once for coral, twice for teal. = means the two squares match, × means they differ.</p>
 <div class="row"><button class="b" id="undo">Undo</button><button class="b" id="again">Restart</button><button class="b go" id="hint">Hint</button></div>
+<div class="glint"></div>
 </div>
 </div></section>
 
+<div class="join" data-l="91 1"></div>
 <section class="band sheet" id="rules"><div class="in">
 <h2>Three rules, and a fourth for clue puzzles</h2>
 <div class="rules">
-<div><div class="eg" data-e="0010">Yes</div><div class="eg" data-e="0001">No</div><h3>Never three in a row</h3><p>Two of the same colour can touch, across or down. Three can't.</p></div>
-<div><div class="eg" data-e="0110">Yes</div><div class="eg" data-e="0100">No</div><h3>Half and half</h3><p>Every row and every column has as many coral squares as teal ones.</p></div>
-<div><div class="eg" data-e="0101/0110">Yes</div><div class="eg" data-e="0101/0101">No</div><h3>No twins</h3><p>No two rows are the same, and no two columns are the same.</p></div>
-<div><div class="eg" data-e="0=0x1">Yes</div><div class="eg" data-e="0=1">No</div><h3>Signs, in clue puzzles</h3><p>= between two squares means they match. × means they differ.</p></div>
+<div><div class="eg" data-e="0010">Yes</div><div class="eg" data-e="0001" data-x="0 1 2">No</div><h3>Never three in a row</h3><p>Two of the same colour can touch, across or down. Three can't.</p></div>
+<div><div class="eg" data-e="0110">Yes</div><div class="eg" data-e="0100" data-x="0 2 3">No</div><h3>Half and half</h3><p>Every row and every column has as many coral squares as teal ones.</p></div>
+<div><div class="eg" data-e="0101/0110">Yes</div><div class="eg" data-e="0101/0101" data-x="4 5 6 7">No</div><h3>No twins</h3><p>No two rows are the same, and no two columns are the same.</p></div>
+<div><div class="eg" data-e="0=0x1">Yes</div><div class="eg" data-e="0=1" data-x="1">No</div><h3>Signs, in clue puzzles</h3><p>= between two squares means they match. × means they differ.</p></div>
 </div></div></section>
 
+<div class="join" data-l="88 0,95 1"></div>
 <section class="band lit tealb"><div class="in two">
 <div class="txt"><h2>Everyone gets the same daily puzzle</h2>
 <p>Solve it on the day to keep your streak going.</p>
+<div class="week" id="week" aria-hidden="true"><i class="y">M</i><i class="y">T</i><i class="y">W</i><i class="y">T</i><i class="y">F</i><i class="y">S</i><i class="y">S</i><b>7</b><span>days<br>in a row</span></div>
 <h3>If you miss one</h3><p>Past puzzles go back two months. The last seven days are free. An older day opens with a short ad, and Pro opens them all.</p>
 <h3>If one isn't enough</h3><p>Classic levels come in Easy 6×6, Medium 8×8 and Hard 10×10, and they don't run out.</p></div>
 <div class="shots">
@@ -149,6 +185,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer a{
 <div class="phone"><img loading="lazy" src="img/past.webp" width="780" height="1279" alt="A calendar of past puzzles, with solved days in teal and the time each one took"></div>
 </div></div></section>
 
+<div class="join" data-l="47 1"></div>
 <div class="half">
 <section class="band lit coralb"><div class="txt"><h2>Clue puzzles are quicker</h2><p>They're small 6×6 grids with = and × signs between the squares, like the one at the top of this page. Play as many levels as you want.</p></div>
 <div class="phone"><img loading="lazy" src="img/clue.webp" width="780" height="1279" alt="A 6 by 6 clue puzzle with equals and times signs between squares"></div></section>
@@ -156,10 +193,11 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer a{
 <div class="phone"><img loading="lazy" src="img/hint.webp" width="780" height="1279" alt="A hint frames two coral squares and explains why the square next to them must be teal"></div></section>
 <section class="band sheet"><div class="txt"><h2>Start from your home screen</h2><p>The widget shows your streak and this week's puzzles, with a button that opens today's.</p></div>
 <div class="wid"><img class="w1" loading="lazy" src="img/widget-wide.webp" width="940" height="484" alt="A wide widget showing 12 days in a row, this week's days and a Play today's button"><img class="w2" loading="lazy" src="img/widget-small.webp" width="520" height="567" alt="A small widget showing 12 days in a row and a Play today's button"></div></section>
-<section class="band lit night"><div class="txt"><h2>It has a dark theme too</h2><p>Pick light or dark in Settings, or let it follow your phone. Puzzles work offline.</p></div>
-<div class="phone"><img loading="lazy" src="img/dark.webp" width="780" height="1279" alt="The Tintgrid home screen in the dark theme"></div></section>
+<section class="band lit night" id="night"><div class="txt"><h2>It has a dark theme too</h2><p>Pick light or dark in Settings, or let it follow your phone. Puzzles work offline.</p><button class="b" id="lamp">Turn on the light</button></div>
+<div class="phone"><img loading="lazy" src="img/home.webp" width="780" height="1279" alt=""><img loading="lazy" src="img/dark.webp" width="780" height="1279" alt="The Tintgrid home screen in the dark theme"></div></section>
 </div>
 
+<div class="join" data-l="93 0"></div>
 <section class="band sheet"><div class="in">
 <h2>Free with ads, or pay once</h2>
 <div class="cost">
@@ -167,6 +205,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer a{
 <div><h3>Pro</h3><ul><li>No ads</li><li>Unlimited hints</li><li>All the past puzzles, two months back</li><li>One purchase, with no subscription</li></ul></div>
 </div></div></section>
 
+<div class="join" data-l="82 1,90 0"></div>
 <section class="band lit" id="help"><div class="in help">
 <h2>Help and privacy</h2>
 <dl>
@@ -175,6 +214,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer a{
 <dt>What does the app collect?</dt><dd>The ads, analytics and purchase services in the app collect some data. The <a href="../daily-logic-puzzle/privacy-policy/">privacy policy</a> lists what each one gets, and it explains <a href="../daily-logic-puzzle/privacy-policy/#delete-data">how to have your data deleted</a>.</dd>
 <dt>Something's wrong, or you have an idea</dt><dd>Write to <a href="mailto:technologyfreak1@gmail.com?subject=Tintgrid">technologyfreak1@gmail.com</a>.</dd>
 </dl></div></section>
+
+<section class="band sheet pit" id="pit"><div class="in"><div><h2>Throw some tiles around</h2><p>Drag a tile and let go, or tap one to turn it over.</p></div><button class="b" id="more">Drop more</button></div></section>
 </main>
 
 <footer><div class="in"><span>Tintgrid, by Technology freak</span><a href="../daily-logic-puzzle/privacy-policy/">Privacy policy</a><a href="mailto:technologyfreak1@gmail.com?subject=Tintgrid">Email us</a></div></footer>
@@ -183,8 +224,16 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer a{
 {
 const N=6,P=[{"s":"101010100101010110011010101001010101","g":[2,11,13,15,18,20,23,25,26,27,31,33],"c":[[4,5,0],[19,20,1],[22,28,0],[4,10,0],[25,26,0],[28,34,1],[27,28,1]]},{"s":"100110001101011010110010100101011001","g":[0,5,16,17,18,19,29,31],"c":[[25,26,1],[10,16,0],[8,9,1],[22,23,0],[19,20,0],[20,26,1],[5,11,0]]},{"s":"101001010101011010101100010011100110","g":[0,4,5,11,14,18,26,31],"c":[[23,29,0],[28,29,1],[22,28,0],[26,32,1],[4,5,0],[26,27,1],[2,3,0]]},{"s":"100101101010011010010101100110011001","g":[1,13,14,16,18,29,32],"c":[[24,25,0],[22,23,0],[2,3,0],[9,10,0],[7,8,0],[30,31,0],[6,7,0]]},{"s":"110010001011101100010101011010100101","g":[2,11,14,16,17,23,27],"c":[[8,9,0],[10,11,1],[19,25,1],[18,19,0],[22,23,0],[5,11,0],[20,26,0]]}];
 const $=i=>document.getElementById(i),name=['coral','teal'],cap=s=>s[0].toUpperCase()+s.slice(1);
-const intro=$('say').textContent;
-let k=0,z,b,hist,hinted,why,done,cells,beads;
+const intro=$('say').textContent,root=document.documentElement;
+root.classList.toggle('calm',matchMedia('(prefers-reduced-motion:reduce)').matches);
+const calm=()=>root.classList.contains('calm');
+const go=(e,f,o)=>calm()?null:e.animate(f,typeof o==='number'?{duration:o}:o);
+const spring='cubic-bezier(.2,1.5,.4,1)';
+const flip=e=>go(e,[{transform:'perspective(400px) rotateY(-110deg) scale(.9)'},{transform:'perspective(400px) rotateY(16deg) scale(1.06)',offset:.65},{transform:'none'}],{duration:420,easing:'ease-out'});
+const shake=(e,d=0)=>go(e,[0,-5,5,-4,3,0].map(x=>({transform:`translateX(${x}px)`})),{duration:360,delay:d});
+const hop=(e,d)=>go(e,[{transform:'none'},{transform:'translateY(-22%) scale(1.06)',offset:.4},{transform:'none'}],{duration:420,delay:d,easing:'ease-in-out'});
+
+let k=0,z,b,hist,hinted,why,done,cells,beads,wasBad=new Set;
 const line=(i,row)=>[...Array(N).keys()].map(j=>row?(i/N|0)*N+j:j*N+i%N);
 
 // the squares that break a rule
@@ -206,39 +255,121 @@ function reason(i,v){const r=i/N|0,c=i%N,o=name[v],t=name[1-v];b[i]=v;try{
   if(m[0]!==l[0]&&m.every((x,y)=>b[x]===b[l[y]]))return[m,`With ${o} here, two ${row?'rows':'columns'} would be the same. So this one must be ${t}.`]}}
  return null}finally{b[i]=null}}
 
-function draw(msg){const bad=broken();
+function draw(msg,still){const bad=broken();
  cells.forEach((e,i)=>{const v=b[i],f=z.g.includes(i);
   const cls='c'+(v!=null?' c'+v:'')+(f?' fix':'')+(hinted.has(i)&&v!=null?' hnt':'')+(bad.has(i)?' bad':why.includes(i)?' why':'');
+  const had=/ c[01]/.test(e.className)&&e.className.match(/ c([01])/)[1];
   if(e.className!==cls)e.className=cls;
+  if(!still){if(v!=null&&String(v)!==had)flip(e);if(bad.has(i)&&!wasBad.has(i))shake(e,v!=null&&String(v)!==had?260:0);else if(why.includes(i))hop(e,80)}
   e.setAttribute('aria-label',`Row ${(i/N|0)+1}, column ${i%N+1}, ${v==null?'empty':name[v]}${f?', given':''}${bad.has(i)?', breaks a rule':''}`);
   e.setAttribute('aria-disabled',f||done)});
  beads.forEach((e,j)=>e.classList.toggle('no',signBad(z.c[j])));
+ wasBad=bad;
  const wrong=bad.size||z.c.some(signBad);
- if(!done&&b.every(v=>v!=null)&&!wrong){done=true;why=[];msg='Solved! '+(k+1<P.length?'There are more here, and plenty more in the app.':"That's the last one here. The app has plenty more.");draw(msg);return}
+ if(!done&&b.every(v=>v!=null)&&!wrong){done=true;why=[];msg='Solved! '+(k+1<P.length?'There are more here, and plenty more in the app.':"That's the last one here. The app has plenty more.");draw(msg);party();return}
  $('say').textContent=msg||(bad.size?'Squares in red frames break a rule. Look for three alike in a line, too many of one colour, or two matching lines.':wrong?"A sign in red isn't true yet.":intro);
  $('undo').disabled=done||!hist.length;$('hint').textContent=done?(k+1<P.length?'Next puzzle':'Back to the first'):'Hint'}
 
 function load(n){k=n;z=P[n];b=[...z.s].map((v,i)=>z.g.includes(i)?+v:null);hist=[];hinted=new Set;why=[];done=false;
  const g=$('grid');g.textContent='';
+ b.forEach((_,i)=>{const e=document.createElement('span');e.className='c';e.style.cssText=`grid-area:${(i/N|0)+1}/${i%N+1};pointer-events:none`;g.append(e)});
  cells=b.map((_,i)=>{const e=document.createElement('button');e.type='button';e.style.gridArea=`${(i/N|0)+1}/${i%N+1}`;e.onclick=()=>tap(i);g.append(e);return e});
  beads=z.c.map(([a,c,s])=>{const e=document.createElement('span');e.className='bead'+(c-a===1?'':' v');e.textContent=s?'=':'×';e.setAttribute('role','img');
   e.setAttribute('aria-label',`Row ${(a/N|0)+1}, column ${a%N+1} ${s?'matches':'differs from'} row ${(c/N|0)+1}, column ${c%N+1}`);e.style.gridArea=`${(a/N|0)+1}/${a%N+1}`;g.append(e);return e});
- draw()}
+ draw('',true);
+ cells.forEach((e,i)=>{if(b[i]!=null)go(e,[{transform:`translateY(-${90+i%N*12}px) rotate(${i%2?24:-24}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:620,delay:((i/N|0)+i%N)*55,easing:spring,fill:'backwards'})});
+ beads.forEach((e,i)=>go(e,[{transform:'scale(0)'},{transform:'none'}],{duration:400,delay:600+i*60,easing:spring,fill:'backwards'}))}
 function put(i,v){hist.push([i,b[i]]);b[i]=v}
-function tap(i){if(done||z.g.includes(i))return;why=[];hinted.delete(i);put(i,b[i]==null?0:b[i]===0?1:null);draw()}
+// a finished row or column gives a little wave
+function wave(i){const bad=broken();for(const row of[1,0]){const l=line(i,row);if(l.every(x=>b[x]!=null&&!bad.has(x)))l.forEach((x,j)=>x!==i&&hop(cells[x],120+j*55))}}
+// solved: the whole grid ripples and a handful of glass tiles jumps out
+function party(){cells.forEach((e,i)=>hop(e,250+((i/N|0)+i%N)*60));if(calm())return;
+ const host=document.querySelector('.hero'),H=host.getBoundingClientRect(),G=$('grid').getBoundingClientRect(),fx=document.createElement('div');fx.className='fx';host.append(fx);
+ const all=[...Array(42)].map((_,i)=>{const e=document.createElement('div'),s=14+Math.random()*26,x=G.left-H.left+Math.random()*G.width,y=G.top-H.top+Math.random()*G.height*.6;
+  e.className='bit c'+i%2;e.style.cssText=`width:${s}px;height:${s}px;left:${x}px;top:${y}px`;fx.append(e);
+  const vx=(Math.random()-.5)*760,vy=-420-Math.random()*520,sp=(Math.random()-.5)*900,f=[];
+  for(let n=0;n<=14;n++){const t=n/14*2;f.push({transform:`translate(${vx*t}px,${vy*t+620*t*t}px) rotate(${sp*t}deg)`,opacity:n>12?0:1})}
+  return e.animate(f,{duration:2000,delay:350+Math.random()*250,fill:'both'}).finished.catch(()=>{})});
+ Promise.all(all).then(()=>fx.remove())}
+function tap(i){if(done||z.g.includes(i))return;why=[];hinted.delete(i);put(i,b[i]==null?0:b[i]===0?1:null);draw();if(!done)wave(i)}
 $('undo').onclick=()=>{if(!hist.length)return;const[i,v]=hist.pop();b[i]=v;why=[];draw()};
 $('again').onclick=()=>load(k);
 $('hint').onclick=()=>{if(done){load((k+1)%P.length);return}
  const w=b.findIndex((v,i)=>v!=null&&v!==+z.s[i]);
- if(w>=0){why=[w];draw(`Row ${(w/N|0)+1}, column ${w%N+1} isn't ${name[b[w]]}. Change that one first.`);return}
- for(let i=0;i<N*N;i++)if(b[i]==null){const v=+z.s[i],y=reason(i,1-v);if(y){why=y[0];hinted.add(i);put(i,v);draw(y[1]);return}}};
+ if(w>=0){why=[w];shake(cells[w]);draw(`Row ${(w/N|0)+1}, column ${w%N+1} isn't ${name[b[w]]}. Change that one first.`);return}
+ for(let i=0;i<N*N;i++)if(b[i]==null){const v=+z.s[i],y=reason(i,1-v);if(y){why=y[0];hinted.add(i);put(i,v);draw(y[1]);if(!done)wave(i);return}}};
 load(0);
 
 // the small examples beside each rule
 for(const e of document.querySelectorAll('.eg')){const s=document.createElement('span');
  e.dataset.e.split('/').forEach((l,r)=>{let c=0;for(const ch of l){const x=document.createElement('i');
   if(ch==='='||ch==='x'){x.className='bead';x.textContent=ch==='x'?'×':'=';x.style.gridArea=`${r+1}/${c}`}else{c++;x.className='c'+ch;x.style.gridArea=`${r+1}/${c}`}s.append(x)}});
- s.setAttribute('aria-hidden','true');e.prepend(s)}
+ s.setAttribute('aria-hidden','true');e.prepend(s);s.onpointerenter=s.onclick=()=>act(e)}
+function act(e){const t=[...e.querySelectorAll('i')],x=(e.dataset.x||'').split(' ');if(t[0].getAnimations().length)return;
+ t.forEach((q,i)=>{const d=i*60;go(q,[{transform:'scale(.2) rotate(-40deg)'},{transform:'none'}],{duration:420,delay:d,easing:spring,fill:'backwards'});if(e.dataset.x&&x.includes(''+i))shake(q,t.length*60+430)})}
+
+// the week fills up, one solved day at a time
+const wk=$('week'),days=[...wk.querySelectorAll('i')],num=wk.querySelector('b');let wt=[];
+wk.onclick=()=>{if(calm())return;wt.forEach(clearTimeout);days.forEach(d=>d.classList.remove('y'));num.textContent=0;
+ wt=days.map((d,i)=>setTimeout(()=>{d.classList.add('y');flip(d);num.textContent=i+1;go(num,[{transform:'translateY(-40%) scale(1.25)'},{transform:'none'}],{duration:260,easing:spring});if(i===6)days.forEach((q,j)=>hop(q,420+j*60))},350+i*330))};
+
+// things that wake up as they come into view
+const pre=[...document.querySelectorAll('.phone,.wid img')].filter(e=>e.getBoundingClientRect().top>innerHeight);
+if(!calm())pre.forEach(e=>e.classList.add('pre'));
+const seen=new IntersectionObserver(l=>l.forEach(({target:e,isIntersecting:v})=>{if(!v)return;seen.unobserve(e);
+ if(e===wk)wk.click();else if(e.classList.contains('eg'))act(e);else{e.classList.add('rise');e.classList.remove('pre')}}),{rootMargin:'0px 0px -8% 0px'});
+// a moved element would be judged by its moved place, so watch the parent of each picture instead
+pre.forEach(e=>{const o=new IntersectionObserver(([x])=>{if(x.isIntersecting){o.disconnect();e.classList.add('rise');requestAnimationFrame(()=>e.classList.remove('pre'));setTimeout(()=>e.classList.remove('rise'),1000)}},{rootMargin:'0px 0px 40px 0px'});o.observe(e)});
+document.querySelectorAll('.eg').forEach(e=>seen.observe(e));seen.observe(wk);
+const near=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('on',x.isIntersecting)));
+document.querySelectorAll('.lit').forEach(e=>near.observe(e));
+
+// the board leans towards the mouse
+const pl=document.querySelector('.play');
+if(matchMedia('(hover:hover)').matches){pl.onpointermove=e=>{if(calm())return;const q=pl.getBoundingClientRect(),x=(e.clientX-q.left)/q.width,y=(e.clientY-q.top)/q.height;
+ pl.style.setProperty('--ry',(x-.5)*7+'deg');pl.style.setProperty('--rx',(.5-y)*7+'deg');pl.style.setProperty('--mx',x*100+'%');pl.style.setProperty('--my',y*100+'%')};
+ pl.onpointerleave=()=>{pl.style.setProperty('--rx','0deg');pl.style.setProperty('--ry','0deg')}}
+
+// loose tiles between the sections: they roll as you scroll, and turn over when tapped
+const loose=[];
+for(const j of document.querySelectorAll('.join')){j.setAttribute('aria-hidden','true');for(const s of j.dataset.l.split(',')){const[x,c]=s.split(' '),e=document.createElement('div'),i=document.createElement('i');
+ e.className='loose';e.style.left=x+'%';i.className='c'+c;e.append(i);j.append(e);let v=+c;e.onclick=()=>{v=1-v;i.className='c'+v;flip(i)};loose.push([e,j,+x])}}
+let tick=0;const roll=()=>{tick=0;for(const[e,j,x]of loose){const y=(calm()?innerHeight/2:j.getBoundingClientRect().top)-innerHeight/2;if(Math.abs(y)<innerHeight)e.style.transform=`translateY(${-y*.045}px) rotate(${y*.16+x%7*3-9}deg)`}};
+addEventListener('scroll',()=>{if(!tick&&!calm())tick=requestAnimationFrame(roll)},{passive:true});roll();
+
+// the light switch
+$('lamp').onclick=()=>{const d=$('night').classList.toggle('day');$('lamp').textContent=d?'Turn off the light':'Turn on the light'};
+
+// glass tiles you can throw. The physics library loads only when this part is near
+{const pit=$('pit'),T=[];let M,eng,walls=[],raf=0,vis=false,held=null,last=0;
+ const add=(x,y)=>{const s=(innerWidth<640?44:56)+Math.random()*34,el=document.createElement('div'),f=document.createElement('i');let c=T.length%2;
+  el.className='pt';el.style.cssText=`width:${s}px;height:${s}px`;el.setAttribute('aria-hidden','true');f.className='c'+c;el.append(f);pit.append(el);
+  const B=M.Bodies.rectangle(x,y,s,s,{chamfer:{radius:s*.16},restitution:.35,friction:.4,density:.002,angle:Math.random()*3});M.Composite.add(eng.world,B);
+  const t={B,el,s};T.push(t);
+  el.onpointerdown=e=>{if(held)return;e.preventDefault();el.setPointerCapture(e.pointerId);const p=at(e),d={x:p.x-B.position.x,y:p.y-B.position.y};M.Sleeping.set(B,false);
+   const C=M.Constraint.create({pointA:p,bodyB:B,pointB:d,length:0,stiffness:.14,damping:.12});M.Composite.add(eng.world,C);held={C,x:e.clientX,y:e.clientY,far:0,id:e.pointerId};run()};
+  el.onpointermove=e=>{if(!held||held.id!==e.pointerId)return;held.C.pointA=at(e);held.far=Math.max(held.far,Math.hypot(e.clientX-held.x,e.clientY-held.y));M.Sleeping.set(B,false)};
+  el.onpointerup=el.onpointercancel=e=>{if(!held||held.id!==e.pointerId)return;M.Composite.remove(eng.world,held.C);const v=B.velocity,n=Math.hypot(v.x,v.y);if(n>32)M.Body.setVelocity(B,{x:v.x*32/n,y:v.y*32/n});
+   if(held.far<7&&e.type==='pointerup'){c=1-c;f.className='c'+c;flip(f);if(!calm())M.Body.setVelocity(B,{x:0,y:-7})}held=null};
+  if(T.length>48){const o=T.shift();o.el.remove();M.Composite.remove(eng.world,o.B)}};
+ const at=e=>{const q=pit.getBoundingClientRect();return{x:Math.max(0,Math.min(q.width,e.clientX-q.left)),y:Math.max(0,Math.min(q.height-4,e.clientY-q.top))}};
+ const box=()=>{const w=pit.clientWidth,h=pit.clientHeight,o={isStatic:true,friction:.5};M.Composite.remove(eng.world,walls);
+  walls=[M.Bodies.rectangle(w/2,h+100,w+800,200,o),M.Bodies.rectangle(-100,h/2-1000,200,h+3000,o),M.Bodies.rectangle(w+100,h/2-1000,200,h+3000,o)];M.Composite.add(eng.world,walls);
+  for(const t of T){M.Sleeping.set(t.B,false);if(t.B.position.x>w-t.s/2)M.Body.setPosition(t.B,{x:w-t.s,y:t.B.position.y})}};
+ const show=()=>{for(const{B,el,s}of T)el.style.transform=`translate(${B.position.x-s/2}px,${B.position.y-s/2}px) rotate(${B.angle}rad)`};
+ const step=t=>{raf=0;if(!vis)return;let n=Math.min(3,Math.max(1,Math.round((t-last)/16.67)));last=t;while(n--)M.Engine.update(eng,16.67);show();if(held||T.some(x=>!x.B.isSleeping))raf=requestAnimationFrame(step)};
+ const run=()=>{if(!raf&&vis){last=performance.now();raf=requestAnimationFrame(step)}};
+ const pour=n=>{const w=pit.clientWidth;for(let i=0;i<n;i++)add(50+Math.random()*(w-100),-60-i*(calm()?60:45));if(calm()){for(let i=0;i<500;i++)M.Engine.update(eng,16.67);show()}show();run()};
+ const start=()=>{M=window.Matter;eng=M.Engine.create({enableSleeping:true});box();pour(Math.min(26,Math.max(12,Math.round(pit.clientWidth/48))));
+  let w=pit.clientWidth;addEventListener('resize',()=>{if(pit.clientWidth!==w){w=pit.clientWidth;box();run()}})};
+ $('more').onclick=()=>{if(M)pour(6)};
+ new IntersectionObserver(([x],o)=>{if(x.isIntersecting){o.disconnect();const s=document.createElement('script');s.src='matter-0.20.0.min.js';s.onload=()=>{pitSeen.observe(pit)};document.body.append(s)}},{rootMargin:'900px'}).observe(pit);
+ const pitSeen=new IntersectionObserver(([x])=>{vis=x.isIntersecting;if(vis){M?run():start()}},{threshold:.15});
+}
+
+// animations on or off
+const mo=$('mo'),setMo=()=>{const c=calm();mo.setAttribute('aria-pressed',c);mo.setAttribute('aria-label','Turn off animations')};setMo();
+mo.onclick=()=>{root.classList.toggle('calm');document.querySelectorAll('.pre').forEach(e=>e.classList.remove('pre'));setMo();roll()};
 }
 </script>
 </body>
