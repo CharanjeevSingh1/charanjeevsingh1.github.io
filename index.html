@@ -3,35 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Technology freak: App Privacy Policies</title>
-<meta name="description" content="Privacy policies for our apps.">
+<title>Apps by Technology freak</title>
+<meta name="description" content="Tintgrid, Sunslat and Jarleaf: a daily logic puzzle, countdowns for your home screen and plant watering reminders.">
+<link rel="canonical" href="https://codefoundarystudios.in/">
+<link rel="icon" href="tintgrid/img/icon-64.png">
 <style>
-:root{color-scheme:light dark;--bg:#fbfaf5;--ink:#1d2a22;--soft:#55645a;--line:#d9ded3;--acc:#1f6b45}
-@media(prefers-color-scheme:dark){:root{--bg:#121a15;--ink:#e6ece5;--soft:#a3b1a7;--line:#2f3b33;--acc:#86d3a6}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:42rem;margin:0 auto;padding:3rem 20px 4rem}
-h1{font-size:2rem;line-height:1.2;margin:0 0 .4rem;text-wrap:balance}
-h2{font-size:1.25rem;line-height:1.3;margin:2.4rem 0 .5rem}
-h3{font-size:1rem;margin:1.4rem 0 .2rem}
-p,ul{margin:0 0 1rem}ul{padding-left:1.2rem}li{margin:.35rem 0}
-a{color:var(--acc);text-underline-offset:3px;overflow-wrap:anywhere}
-.meta{color:var(--soft)}
-dl{margin:0 0 1rem;border-top:1px solid var(--line)}
-dt{font-weight:650;padding-top:.8rem}dd{margin:0;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
-footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--soft);font-size:.95rem}
+@font-face{font-family:Familjen;src:url(tintgrid/font/familjen-grotesk-regular.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Familjen;src:url(tintgrid/font/familjen-grotesk-semibold.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Familjen;src:url(tintgrid/font/familjen-grotesk-bold.woff2);font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--bg:#F3F3EA;--ink:#15211D}
+@media(prefers-color-scheme:dark){:root{--bg:#131C19;--ink:#F2F1E6}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Familjen,system-ui,sans-serif}
+header,footer{max-width:1180px;margin:0 auto;padding:clamp(48px,8vw,96px) 20px clamp(28px,4vw,48px)}
+footer{padding-block:32px 48px}
+h1,h2,p{margin:0}h1{font-size:clamp(40px,5.6vw,68px);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:34px;line-height:1.1;letter-spacing:-.02em}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1180px;margin:0 auto;padding:0 20px;gap:20px}
+section{display:flex;flex-direction:column;gap:12px;border-radius:22px;padding:28px;color:#FFFBF0}
+section p:last-child{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:4px 22px}
+img{width:112px;height:112px;border-radius:24px;display:block;margin-bottom:14px;box-shadow:8px 12px 24px rgba(0,0,0,.28);transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+section:hover img{transform:rotate(-6deg) scale(1.06)}
+a{color:inherit;text-underline-offset:4px;padding:8px 0}.go{font-weight:600}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
 </style>
 </head>
 <body>
+<header><h1>Apps by Technology freak</h1></header>
 <main>
-<h1>Privacy policies</h1>
-<p>Apps published by Technology freak. Choose an app to read its privacy policy.</p>
-<ul>
-<li><a href="countdown-widgets/privacy-policy/">Sunslat</a></li>
-<li><a href="daily-logic-puzzle/privacy-policy/">Tintgrid</a></li>
-<li><a href="plant-water-tracker/privacy-policy/">Jarleaf</a></li>
-</ul>
-<footer>Contact: <a href="mailto:technologyfreak1@gmail.com">technologyfreak1@gmail.com</a></footer>
+<section style="background:#0A5E59"><img src="img/tintgrid.webp" width="320" height="320" alt=""><h2>Tintgrid</h2><p>A new logic puzzle every day, filled in with coral and teal. You can try one on its page.</p><p><a class="go" href="tintgrid/">See Tintgrid</a><a href="daily-logic-puzzle/privacy-policy/">Privacy policy</a></p></section>
+<section style="background:#1F4468"><img src="img/sunslat.webp" width="320" height="320" alt=""><h2>Sunslat</h2><p>Countdowns to trips, birthdays and other big days, on your home screen. Coming later.</p><p><a href="countdown-widgets/privacy-policy/">Privacy policy</a></p></section>
+<section style="background:#2C5F3C"><img src="img/jarleaf.webp" width="320" height="320" alt=""><h2>Jarleaf</h2><p>Reminders to water your plants on the days they need it. Coming later.</p><p><a href="plant-water-tracker/privacy-policy/">Privacy policy</a></p></section>
 </main>
+<footer>Questions? Write to <a href="mailto:technologyfreak1@gmail.com">technologyfreak1@gmail.com</a>.</footer>
 </body>
 </html>
