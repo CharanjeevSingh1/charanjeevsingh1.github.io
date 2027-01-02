@@ -2,9 +2,9 @@
 
 Served with GitHub Pages.
 
-- `tintgrid/`: the Tintgrid website, at https://codefoundarystudios.in/tintgrid/
-- `<app>/privacy-policy/`: one policy per app. Google Play links to these addresses, so don't move them.
+- `index.html`: the home page for all three apps.
+- `glintpane/`: the Glintpane website, with its privacy policy in `glintpane/privacy-policy/`.
+- `countdown-widgets/privacy-policy/` and `plant-water-tracker/privacy-policy/`: the Sunslat and Jarleaf policies.
+- `tintgrid/` and `daily-logic-puzzle/privacy-policy/`: old addresses that forward to the Glintpane pages. Keep the policy one, because the app and Play Console may still link to it.
 
-When Tintgrid is public on Google Play, replace the "Coming soon" line in `tintgrid/index.html` with the store badge. The link is in the comment above it.
-
-`CNAME` holds the site's domain. Old charanjeevsingh1.github.io links forward to it, so the privacy policy addresses keep working.
+When Glintpane is public on Google Play, replace the "Coming soon" line in `glintpane/index.html` with the store badge. The link is in the comment above it.
